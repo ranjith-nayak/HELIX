@@ -5,7 +5,7 @@ from pathlib import Path
 # HELIX PRODUCT VALIDATION ENGINE v1.0
 # ============================================================
 
-csv_path = Path(r"C:\Users\user\Desktop\Helix\Dataset\Raw\products.csv")
+csv_path = Path(__file__).resolve().parent.parent / "Dataset" / "Raw" / "products.csv"
 
 print("=" * 65)
 print("          HELIX PRODUCT DATA QUALITY ENGINE")

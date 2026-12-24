@@ -7,7 +7,7 @@ import re
 # ============================================================
 
 # Dataset Location
-csv_path = Path(r"C:\Users\user\Desktop\Helix\Dataset\Raw\customers.csv")
+csv_path = Path(__file__).resolve().parent.parent / "Dataset" / "Raw" / "customers.csv"
 
 print("=" * 65)
 print("        HELIX CUSTOMER DATA QUALITY ENGINE")

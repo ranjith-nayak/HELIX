@@ -2,23 +2,28 @@
 # HELIX DATABASE CONFIGURATION
 # ============================================================
 
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).resolve().parents[2] / ".env")
+
 DB_CONFIG = {
 
-    "host": "localhost",
+    "host": os.getenv("DB_HOST", "localhost"),
 
-    "user": "root",
+    "user": os.getenv("DB_USER", "root"),
 
-    "password": "your_mysql_password",
+    "password": os.getenv("DB_PASSWORD", ""),
 
-    "database": "AstraNova_OLTP"
+    "database": os.getenv("DB_NAME", "AstraNova_OLTP")
 
 }
 
 # ============================================================
 # DATASET PATHS
 # ============================================================
-
-from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 

@@ -85,9 +85,7 @@ print(f"\nTotal Suppliers Generated : {len(df)}")
 # EXPORT CSV
 # ============================================================
 
-output_path = Path(
-    r"C:\Users\user\Desktop\Helix\Dataset\Raw\suppliers.csv"
-)
+output_path = Path(__file__).resolve().parent.parent / "Dataset" / "Raw" / "suppliers.csv"
 
 df.to_csv(output_path,index=False)
 

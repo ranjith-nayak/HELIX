@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pandas as pd
 from prophet import Prophet
 
@@ -5,7 +7,7 @@ from prophet import Prophet
 # STEP 1: Load Monthly Revenue
 # ============================
 
-file_path = r"C:\Users\user\Desktop\Helix\Forecasting(ML)\monthly_revenue.csv"
+file_path = Path(__file__).resolve().parent.parent / "Forecasting(ML)" / "monthly_revenue.csv"
 
 df = pd.read_csv(file_path)
 
@@ -61,7 +63,7 @@ forecast_output = forecast[
 # STEP 5: Save Forecast
 # ============================
 
-output_path = r"C:\Users\user\Desktop\Helix\Forecasting(ML)\forecast.csv"
+output_path = Path(__file__).resolve().parent.parent / "Forecasting(ML)" / "forecast.csv"
 
 forecast_output.to_csv(output_path, index=False)
 

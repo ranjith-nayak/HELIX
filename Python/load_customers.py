@@ -2,6 +2,7 @@ import pandas as pd
 import mysql.connector
 from pathlib import Path
 
+from Framework.database import get_connection
 from Framework.etl_logger import ETLLogger
 
 # ============================================================
@@ -46,12 +47,7 @@ cursor = None
 
 try:
 
-    connection = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="your_mysql_password",
-        database="AstraNova_OLTP"
-    )
+    connection = get_connection()
 
     cursor = connection.cursor()
 

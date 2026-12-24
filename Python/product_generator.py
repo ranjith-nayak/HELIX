@@ -178,9 +178,7 @@ print("\n=======================================\n")
 
 print("Total Products Generated :", len(df))
 
-output_path = Path(
-    r"C:\Users\user\Desktop\Helix\Dataset\Raw\products.csv"
-)
+output_path = Path(__file__).resolve().parent.parent / "Dataset" / "Raw" / "products.csv"
 
 df.to_csv(output_path,index=False)
 
